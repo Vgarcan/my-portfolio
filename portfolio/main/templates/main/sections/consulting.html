@@ -1,0 +1,87 @@
+{% load static %}
+<section class="sheet sheet--ink consulting" id="consulting" aria-labelledby="consulting-title">
+    <div class="wrap">
+        <header class="section-head" data-reveal>
+            <p class="kicker"><span>02</span>Consulting</p>
+            <h2 id="consulting-title" class="display">From the first conversation to a <em class="nowrap">delivery-ready</em> definition.</h2>
+            <p class="section-lede">I work on client automation engagements in the early lifecycle — the part where a process is still a conversation, a spreadsheet and a surprising number of exceptions.</p>
+        </header>
+
+        <article class="role-card" data-reveal>
+            <div class="role-main">
+                <p class="role-status"><span class="status-dot" aria-hidden="true"></span>February 2025 — present</p>
+                <h3 class="role-title">Consultant <em>· Intelligent Automation</em></h3>
+                <p class="role-org">TQA</p>
+            </div>
+            <div class="role-body">
+                <p>I support automation engagements from early discovery and assessment through definition, documentation and hand-off to technical delivery teams. Business analysis is the core of the role: understanding the process well enough that the people who build the solution don’t have to guess.</p>
+                <p class="role-with"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>Working with SMEs, client stakeholders, project managers, developers and solution architects.</p>
+            </div>
+        </article>
+
+        <ol class="lifecycle" role="list" data-reveal>
+            <li>
+                <span class="lifecycle-node" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span>
+                <p class="lifecycle-step">Step 1</p>
+                <h3>Discover</h3>
+                <p>Run and support discovery sessions with SMEs to capture the AS-IS process: business rules, exceptions, triggers, inputs and outputs, systems, volumes and operational constraints.</p>
+                <ul class="tags" role="list"><li>SME workshops</li><li>AS-IS analysis</li><li>Business rules</li></ul>
+            </li>
+            <li>
+                <span class="lifecycle-node" aria-hidden="true"><svg class="icon"><use href="#i-gauge"></use></svg></span>
+                <p class="lifecycle-step">Step 2</p>
+                <h3>Assess</h3>
+                <p>Judge automation suitability and feasibility — complexity, dependencies, application constraints, data needs, benefits and open questions — and help prioritise candidates by value, complexity, readiness and evidence quality.</p>
+                <ul class="tags" role="list"><li>Pre-assessments</li><li>Feasibility</li><li>Prioritisation</li></ul>
+            </li>
+            <li>
+                <span class="lifecycle-node" aria-hidden="true"><svg class="icon"><use href="#i-map"></use></svg></span>
+                <p class="lifecycle-step">Step 3</p>
+                <h3>Define</h3>
+                <p>Turn workshops and source evidence into structured discovery notes, process maps, requirements and PDD-ready documentation, with risks, assumptions and open questions made explicit.</p>
+                <ul class="tags" role="list"><li>Process maps</li><li>Requirements</li><li>PDD support</li></ul>
+            </li>
+            <li>
+                <span class="lifecycle-node" aria-hidden="true"><svg class="icon"><use href="#i-handoff"></use></svg></span>
+                <p class="lifecycle-step">Step 4</p>
+                <h3>Hand off</h3>
+                <p>Bridge business and technical teams: help developers understand the operational process, and help client teams clarify scope, requirements and unresolved dependencies.</p>
+                <ul class="tags" role="list"><li>Delivery hand-off</li><li>Scope</li><li>Dependencies</li></ul>
+            </li>
+        </ol>
+
+        <div class="context-grid">
+            <article class="context-card" data-reveal>
+                <p class="context-sector">US healthcare</p>
+                <h3>RPA discovery &amp; definition</h3>
+                <p>Processes involving eligibility, billing and operational workflows — including volumes, exception handling, system interactions and documentation for solution design.</p>
+            </article>
+            <article class="context-card" data-reveal style="--delay:.08s">
+                <p class="context-sector">Financial services &amp; payments</p>
+                <h3>Automation assessment &amp; backlog discovery</h3>
+                <p>Structured pre-assessments that identify missing information, dependencies and suitability for progression into detailed definition.</p>
+            </article>
+
+            <article class="security-card" data-reveal style="--delay:.16s" aria-labelledby="security-title">
+                <img class="security-dog" src="{% static 'imgs/privacy-pup-cutout.webp' %}" width="629" height="853" alt="The bulldog mascot, in glasses and an orange hoodie, holding a locked document and raising a paw to say stop" loading="lazy" decoding="async" data-depth="-0.08">
+                <div class="security-copy">
+                    <p class="kicker kicker--plain"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Client confidentiality</p>
+                    <h3 id="security-title">What happens in discovery <em>stays in discovery.</em></h3>
+                    <p>Client names, data, process documents and screenshots stay private. This page describes the kind of work I do — never whose work it was. Our head of security is very strict about it.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="expect">
+            <header class="expect-head" data-reveal>
+                <p class="kicker kicker--plain">What you can expect</p>
+                <h3 class="display display--sm">Good work starts with <em>a good process.</em></h3>
+            </header>
+            <ul class="expect-list" role="list">
+                <li data-reveal><span class="expect-num">01</span><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><h4>Clear communication</h4><p>Regular, jargon-free updates so everyone knows what is happening and why.</p></li>
+                <li data-reveal style="--delay:.08s"><span class="expect-num">02</span><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><h4>Purposeful decisions</h4><p>Every technical and analytical choice connects back to users and business goals.</p></li>
+                <li data-reveal style="--delay:.16s"><span class="expect-num">03</span><svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg><h4>Built to evolve</h4><p>Maintainable foundations and documentation that are easy to improve as ideas grow.</p></li>
+            </ul>
+        </div>
+    </div>
+</section>

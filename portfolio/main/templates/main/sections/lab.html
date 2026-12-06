@@ -1,0 +1,110 @@
+{% load static %}
+<section class="sheet sheet--night lab" id="lab" aria-labelledby="lab-title">
+    <div class="lab-glow" aria-hidden="true" data-depth="0.1"></div>
+    <div class="wrap">
+        <header class="section-head" data-reveal>
+            <p class="kicker"><span>04</span>The lab · Dev Bakery after hours</p>
+            <h2 id="lab-title" class="display">Technology is my job. <em>It’s also my favourite hobby.</em></h2>
+            <p class="section-lede">When an idea refuses to leave me alone, I build it. These projects are where I pressure-test AI: directing it, challenging the result, finding its limits and learning where human judgement still matters most.</p>
+        </header>
+
+        <article class="aihub" aria-labelledby="aihub-title">
+            <div class="aihub-copy" data-reveal>
+                <div class="aihub-meta">
+                    <p class="status status--live"><span aria-hidden="true"></span>Active development</p>
+                    <p class="aihub-role">The main experiment</p>
+                </div>
+                <h3 id="aihub-title">AI Hub</h3>
+                <p class="project-lead">Build AI systems you can actually inspect.</p>
+                <p>A reusable, Django-based AI capability for bringing LLM functionality into business applications without tying each product to a single provider. It brings providers, models, agents, tools and knowledge into one controlled workspace.</p>
+                <p>It supports fixed orchestration pipelines and autonomous sessions, runs local models through Ollama, and keeps execution history, approvals and failures visible — practical, governable AI rather than a black box.</p>
+                <ul class="tags tags--dark" role="list"><li>Django</li><li>Agentic AI</li><li>Orchestration</li><li>Ollama</li><li>Auditing</li><li>Human control</li></ul>
+                <div class="project-actions">
+                    <a class="btn btn--primary btn--sm" href="https://aihub.dev-bakery.com/" target="_blank" rel="noopener noreferrer">Explore AI Hub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                    <a class="btn btn--ghost btn--sm" href="https://aihub.dev-bakery.com/docs/" target="_blank" rel="noopener noreferrer">Read the docs</a>
+                    <a class="btn btn--ghost btn--sm" href="https://github.com/Vgarcan/ai_hub-academy_app" target="_blank" rel="noopener noreferrer" aria-label="AI Hub source code on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>Source</a>
+                </div>
+                <p class="fine-print fine-print--dark"><svg class="icon" aria-hidden="true"><use href="#i-flask"></use></svg>This is a live laboratory. Features are evolving and the connected AI may occasionally be unavailable.</p>
+            </div>
+            <div class="aihub-visual" data-reveal style="--delay:.1s" aria-hidden="true">
+                <div class="aihub-frame" data-depth="0.05">
+                    <div class="frame-bar"><i></i><i></i><i></i><span>AI Hub</span></div>
+                    <img src="{% static 'imgs/lab/aihub.webp' %}" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </div>
+                <span class="orbit-chip orbit-chip--1" data-depth="-0.12"><svg class="icon"><use href="#i-bot"></use></svg>Agents</span>
+                <span class="orbit-chip orbit-chip--2" data-depth="-0.06"><svg class="icon"><use href="#i-layers"></use></svg>Knowledge</span>
+                <span class="orbit-chip orbit-chip--3" data-depth="-0.15"><svg class="icon"><use href="#i-plug"></use></svg>Tools</span>
+                <span class="orbit-chip orbit-chip--4" data-depth="-0.09"><svg class="icon"><use href="#i-eye"></use></svg>Runs &amp; approvals</span>
+            </div>
+        </article>
+
+        <div class="lab-grid">
+            <article class="lab-card" data-reveal>
+                <a class="lab-card-media" href="https://derby.dev-bakery.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="{% static 'imgs/lab/derby.webp' %}" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <div class="lab-card-body">
+                    <p class="status status--live"><span aria-hidden="true"></span>Live experiment</p>
+                    <h3>The Ridiculous Derby</h3>
+                    <p>Anything can race, nobody risks real money and chaos is always live. An experiment in real-time play, zero-friction onboarding and multilingual communities.</p>
+                    <ul class="tags tags--dark" role="list"><li>Real time</li><li>Game systems</li><li>i18n</li></ul>
+                    <a class="card-link" href="https://derby.dev-bakery.com/" target="_blank" rel="noopener noreferrer">Join the chaos <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                </div>
+            </article>
+            <article class="lab-card" data-reveal style="--delay:.08s">
+                <a class="lab-card-media" href="https://mtg.dev-bakery.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="{% static 'imgs/lab/jumpstart-archive.webp' %}" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <div class="lab-card-body">
+                    <p class="status status--live"><span aria-hidden="true"></span>Live community tool</p>
+                    <h3>Jumpstart Archive</h3>
+                    <p>A community home for creating and sharing 20-card Magic: The Gathering Jumpstart decks, complete with printable QR labels, galleries and a mobile life counter.</p>
+                    <ul class="tags tags--dark" role="list"><li>Community</li><li>QR tools</li><li>Mobile UX</li></ul>
+                    <a class="card-link" href="https://mtg.dev-bakery.com/" target="_blank" rel="noopener noreferrer">Browse the archive <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                </div>
+            </article>
+            <article class="lab-card" data-reveal style="--delay:.16s">
+                <a class="lab-card-media" href="https://dev-bakery.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                    <img src="{% static 'imgs/lab/dev-bakery-themes.webp' %}" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                </a>
+                <div class="lab-card-body">
+                    <p class="status status--done"><span aria-hidden="true"></span>Design-system experiment</p>
+                    <h3>Dev Bakery Themes</h3>
+                    <p>Seventeen visual personalities applied to the same complete Bootstrap component set. A playground for CSS variables, motion and design-system edge cases.</p>
+                    <ul class="tags tags--dark" role="list"><li>17 themes</li><li>Bootstrap</li><li>CSS systems</li></ul>
+                    <a class="card-link" href="https://dev-bakery.com/" target="_blank" rel="noopener noreferrer">Switch the theme <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                </div>
+            </article>
+        </div>
+
+        <article class="installer" data-reveal aria-labelledby="installer-title">
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-bar"><i></i><i></i><i></i><span>bash</span></div>
+                <pre><span class="t-dim">$</span> sudo ./xemi-ai-installer
+<span class="t-ok">✓</span> NVIDIA GPU detected
+<span class="t-ok">✓</span> Ollama service running
+<span class="t-ok">✓</span> Open WebUI available
+<span class="t-dim">›</span> diagnostics · config report · uninstall<span class="cursor"></span></pre>
+            </div>
+            <div class="installer-copy">
+                <p class="status status--done"><span aria-hidden="true"></span>Open-source tool</p>
+                <h3 id="installer-title">Xemi AI Installer</h3>
+                <p>A guided installer for setting up a local AI server with Ollama, Open WebUI and NVIDIA GPU support — including service management, configuration reporting, diagnostics and uninstall flows for supported dnf-based Linux systems.</p>
+                <ul class="tags tags--dark" role="list"><li>Bash</li><li>Linux</li><li>Self-hosted AI</li></ul>
+                <a class="card-link" href="https://github.com/Vgarcan/xemi-ai-installer" target="_blank" rel="noopener noreferrer">Explore the repository <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            </div>
+        </article>
+
+        <div class="exploring" data-reveal>
+            <p class="kicker kicker--plain">On the workbench right now</p>
+            <ul class="exploring-list" role="list">
+                <li>Agentic AI</li><li>Multi-agent orchestration</li><li>LLM applications</li><li>Local inference with Ollama</li>
+                <li>Self-hosted services</li><li>Linux &amp; Raspberry Pi</li><li>AI governance &amp; human oversight</li>
+            </ul>
+            <div class="manifesto">
+                <p>AI helps me take an idea further. <em>Curiosity, testing and engineering are what make it work.</em></p>
+                <a class="btn btn--ghost" href="https://dev-bakery.com/" target="_blank" rel="noopener noreferrer">Visit Dev Bakery <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            </div>
+        </div>
+    </div>
+</section>

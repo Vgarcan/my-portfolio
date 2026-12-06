@@ -1,0 +1,69 @@
+{% load static %}
+<section class="sheet sheet--paper about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+        <header class="section-head" data-reveal>
+            <p class="kicker"><span>01</span>About</p>
+            <h2 id="about-title" class="display">A consultant with a <em>builder’s instinct.</em></h2>
+            <p class="section-lede">Consulting gives me the business context. Building keeps me close to the technology. I like being useful in the space between the two.</p>
+        </header>
+
+        <div class="about-grid">
+            <article class="dossier" aria-label="Profile summary" data-reveal>
+                <div class="dossier-tab"><span>Candidate file</span></div>
+                <div class="dossier-id">
+                    <img class="dossier-photo" src="{% static 'imgs/portrait-me.webp' %}" width="480" height="480" alt="Victor Garcia" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="dossier-name">Victor Garcia <span>Cantalapiedra</span></h3>
+                        <p class="dossier-role">Intelligent Automation &amp; AI Consultant</p>
+                    </div>
+                    <p class="stamp" aria-label="Stamp: recommended — hire this guy"><span>Recommended</span>Hire this guy</p>
+                </div>
+                <dl class="dossier-facts">
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg>Current role</dt><dd>Consultant, TQA</dd></div>
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Based in</dt><dd>Cardiff, United Kingdom</dd></div>
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>Languages</dt><dd>Spanish (native) · English (fluent)</dd></div>
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>Focus</dt><dd>Intelligent automation · Agentic AI</dd></div>
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#i-flask"></use></svg>Off the clock</dt><dd>Building at Dev Bakery</dd></div>
+                </dl>
+                <div class="dossier-actions">
+                    <a class="btn btn--ink btn--sm" href="#contact" data-open-cv><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>Request my CV</a>
+                    <a class="icon-link" href="https://www.linkedin.com/in/vgc89/" target="_blank" rel="noopener noreferrer" aria-label="Victor Garcia on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+                    <a class="icon-link" href="https://github.com/Vgarcan" target="_blank" rel="noopener noreferrer" aria-label="Victor Garcia on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+                </div>
+                <p class="dossier-quote">“With coffee by my side, your problems won’t survive.”</p>
+            </article>
+
+            <div class="about-story">
+                <p class="lead" data-reveal>I’m a consultant in intelligent automation. Much of my work is business analysis at heart: sitting with the people who run a process, understanding how it really works, and turning that into something a delivery team can build.</p>
+                <p data-reveal>I came to consulting through software. I retrained as a full-stack developer — Python, Django, Flask, JavaScript and databases — and that background is why I can follow a conversation from business rules to data, integrations and system constraints without losing either side of the room.</p>
+                <p data-reveal>Before technology, I spent years in operations: supervising teams, training staff and running busy cafés and stores. It’s where I first saw how much a process depends on the people running it — and on the exceptions nobody wrote down.</p>
+                <p data-reveal>Outside work, I keep building. AI Hub and the other Dev Bakery projects are where I test agentic AI, local models and new ideas hands-on, so my technical edge stays sharp rather than theoretical.</p>
+
+                <blockquote class="pull-quote" data-reveal>
+                    <p>I want to understand the problem well enough to ask better questions — and the technology well enough to explore useful answers.</p>
+                </blockquote>
+
+                <div class="about-pair">
+                    <article data-reveal>
+                        <h3>My approach</h3>
+                        <p>Technical care, creativity and a real understanding of the people involved. I prioritise clear communication and active collaboration, so the work stays aligned with what the business actually needs — from first conversation to final hand-off.</p>
+                    </article>
+                    <article data-reveal style="--delay:.08s">
+                        <h3>What drives me</h3>
+                        <p>Technology keeps changing, and I enjoy keeping up. I’m motivated by learning new tools and techniques, questioning the output — especially AI output — and building things that are scalable, efficient and genuinely useful.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <div class="values" data-reveal>
+            <p class="values-title">Core values</p>
+            <ul role="list">
+                <li><span class="value-icon" aria-hidden="true"><svg class="icon"><use href="#i-code"></use></svg></span><h3>Clean code</h3><p>Clean, maintainable and scalable — written for whoever comes next.</p></li>
+                <li><span class="value-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"></use></svg></span><h3>Clear communication</h3><p>Clear and consistent communication at every step.</p></li>
+                <li><span class="value-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span><h3>Attention to detail</h3><p>Look beyond the happy path. Question the assumptions.</p></li>
+                <li><span class="value-icon" aria-hidden="true"><svg class="icon"><use href="#i-sprout"></use></svg></span><h3>Continuous learning</h3><p>Constantly improving to stay ahead in technology.</p></li>
+            </ul>
+        </div>
+    </div>
+</section>
