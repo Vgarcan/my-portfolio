@@ -12,16 +12,56 @@ from analytics.tests import CompatibleClient, CompatibleTestCase
 class WebsiteTests(CompatibleTestCase):
     data = {'name': 'Example Person', 'email': 'example@example.com', 'subject': 'A project', 'body': 'My message', 'cf-turnstile-response': 'test-token'}
 
-    def test_home_has_positioning_and_keeps_cv_private(self):
+    def test_home_has_required_structure(self):
         response = self.client.get(reverse('main:home'))
-        self.assertContains(response, 'Intelligent Automation &amp; AI Consultant')
+        self.assertContains(response, '<title>Victor García | Business Analyst &amp; Software Developer</title>', html=False)
+        self.assertContains(response, '<h1 id="hero-title" class="hero-name">Victor García</h1>', html=False)
+        self.assertContains(response, 'Business Analyst &amp; Software Developer')
+        for section in ('about', 'work', 'projects', 'background', 'contact'):
+            self.assertContains(response, f'<a href="#{section}">', html=False)
+            self.assertContains(response, f'id="{section}"', html=False)
+        self.assertContains(response, 'Business Analyst <span class="role-sep"', html=False)
+        self.assertContains(response, 'TQA · February 2025 – present')
+        self.assertContains(response, 'href="https://dev-bakery.com/"', html=False)
+        self.assertContains(response, 'AI Hub Core')
+
+    def test_contact_cv_and_privacy_controls_are_present(self):
+        response = self.client.get(reverse('main:home'))
         self.assertContains(response, 'csrfmiddlewaretoken')
-        self.assertContains(response, 'Request my CV')
-        self.assertContains(response, 'cloud-champion.webp')
-        self.assertContains(response, 'Consultant · Intelligent Automation')
+        self.assertContains(response, 'class="cf-turnstile" data-sitekey="test-sitekey"', html=False)
+        self.assertContains(response, 'contact me on LinkedIn')  # no-JavaScript fallback
+        self.assertContains(response, 'id="privacy"', html=False)
+        self.assertContains(response, 'Monitoring records are only accessible to authorised staff.')
         self.assertContains(response, 'resumePrivacyModal')
+        self.assertContains(response, 'data-open-cv', count=3, html=False)  # header, hero, contact
         self.assertNotContains(response, 'Dashboard')
-        self.assertNotContains(response, 'drive.google.com')
+
+    def test_cv_and_personal_contact_details_are_not_published(self):
+        import json
+        import re
+        body = self.client.get(reverse('main:home')).content.decode()
+        for leak in ('.pdf', 'drive.google.com', 'mailto:', 'tel:', 'owner@example.com'):
+            self.assertFalse(leak in body, f'{leak!r} found in the page')
+        person = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S).group(1))
+        self.assertEqual(person['jobTitle'], 'Business Analyst')
+        self.assertFalse({'email', 'telephone', 'birthDate'} & person.keys())
+
+    def test_retired_copy_and_unverified_links_are_gone(self):
+        body = self.client.get(reverse('main:home')).content.decode()
+        retired = (
+            'I understand business', 'Built to learn', 'Business fluency', 'Hire this guy', 'Recommended',
+            'Lean Six Sigma', 'Dev Bakery Themes', 'Consulting workflow tools',
+            # unavailable or private destinations (checked 6 December 2026)
+            'aihub.dev-bakery.com', 'aihub-ui', 'herokuapp.com',
+        )
+        for text in retired:
+            self.assertFalse(text in body, f'{text!r} is still on the page')
+
+    def test_staff_see_dashboard_link(self):
+        from django.contrib.auth import get_user_model
+        staff = get_user_model().objects.create_user('staff', password='unused-test-password', is_staff=True)
+        self.client.force_login(staff)
+        self.assertContains(self.client.get(reverse('main:home')), 'Dashboard')
 
     def test_csrf_is_required(self):
         response = CompatibleClient(enforce_csrf_checks=True).post('/', self.data)

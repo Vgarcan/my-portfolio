@@ -1,134 +1,142 @@
-# Portfolio redesign — consultant positioning (2026)
+# Homepage redesign: personal "pre-CV" (December 2026)
 
-Branch: `redesign/consultant-portfolio`. Production (`main`) is untouched until this branch is reviewed and merged.
+**Branch:** `redesign/pre-cv`. `main` and production are unchanged until the owner approves the branch.
 
-## Why
+**Brief:** "Personal website: redesign and content specification" (6 December 2026). It replaces the
+consultant-portfolio redesign that was merged in `eeb5750`.
 
-The site still presented Victor as a business analyst and junior developer. He now works as an
-**Intelligent Automation & AI Consultant at TQA**. Business analysis is a core part of that job, but it is not the job title.
-The redesign updates the positioning, the career history and the front end. It keeps the parts of the old site that
-still worked: the mascots, the humour, the projects, the values and the CV privacy gate.
+## What changed
 
-Brief, in short:
-- serious and professional, with small touches of humour;
-- one page;
-- easy-to-read colours;
-- mascots with depth and inverse parallax;
-- the portrait moved out of the hero and into a profile card ("ficha");
-- no invented experience;
-- no client information.
+- **Structure.** Nine sections became one compact page: Hero, About me, My work, Projects,
+  Background & credentials, Get in touch.
+  - About 490 words of visible editorial copy, inside the brief's target of 400–550.
+  - Removed: the skill ticker, values cards, "what to expect", the lifecycle diagram, the toolkit,
+    the career timeline, the "candidate file" dossier, the stamp and the slogans.
+- **Copy.** The public text is the brief's approved copy. Only line breaks and accessibility details differ.
+  - The visually hidden "Key activities" list name.
+  - "Explore AI Hub" became "Explore AI Hub on GitHub", because it now points to the repository (see links).
+  - Two small group labels, "Education" and "Cloud certifications", separate training from certification.
+  - The CV dialog keeps its existing Barkend Security copy. It is the mascot's moment of humour.
+- **Positioning.** The title, meta description, Open Graph tags and JSON-LD now say
+  "Business Analyst & Software Developer".
+  - JSON-LD has no email address, phone number or date of birth.
+- **Projects.** Dev Bakery / AI Hub Command Centre is the large feature. AI Hub Core is a separate
+  secondary block that describes the engine.
+  - The three smaller projects are a list of rows.
+  - The diploma projects sit in a collapsed "Earlier development projects" list.
+  - Removed: the private consulting-prototype mock-up, the Dev Bakery Themes card and the fake terminal.
+- **Front end.**
+  - New `static/css/site.css` and `static/js/site.js`. The old `portfolio.css` and `portfolio.js` were deleted.
+  - Parallax, pointer tilt and the progress bar were removed.
+  - The motion setting now only controls a short fade-up reveal.
 
-## Information architecture
+## Design decisions
 
-| # | Section | Template | Notes |
-|---|---------|----------|-------|
-| — | Hero | `sections/hero.html` | Positioning statement; layered "stage" with a process-map card, the AI Hub screenshot and the laptop dog |
-| 01 | About | `sections/about.html` | "Candidate file" dossier: portrait, facts, CV request. Story, approach, original core values |
-| 02 | Consulting | `sections/consulting.html` | Current role, engagement lifecycle (Discover → Assess → Define → Hand off), sectors without client names, "Barkend Security" card |
-| 03 | Work | `sections/work.html` | Private consulting prototypes (described only, no screenshots), XemiJobs, LimonXemo, DreamsReader |
-| 04 | Lab | `sections/lab.html` | Dev Bakery: AI Hub, Derby, Jumpstart Archive, Themes, Xemi AI Installer |
-| 05 | Toolkit | `sections/toolkit.html` | Eight skill groups, deliberately without percentage bars |
-| 06 | Journey | `sections/journey.html` | Experience timeline and education |
-| 07 | Credentials | `sections/credentials.html` | AZ-900 and AWS Cloud Practitioner, with the "championship belts" dog |
-| 08 | Contact | `sections/contact.html` | Contact options, form, privacy notice and the CV dialog |
+| Decision | Choice | Reason |
+|---|---|---|
+| Palette | `--bg #f7f5f0`, `--ink #20242a`, `--muted #5c6570`, accent fill `#b84d12`, accent text `#a8450f`, decorative orange `#f39a45` | Brief's starting tokens. Accent *text* moved to `#a8450f`, because `#b84d12` drops to 4.3:1 on the tinted contact band. `#f39a45` is the mascot's hoodie and is never used for text. Focus ring `#2f55b8` is the mascot's glasses. |
+| Feature panel | `--night #16171a`, text `#f3f1ec`, muted `#a7acb4`, red `#ff6b5e` | Matches Dev Bakery's own dark and red identity, and only in that panel, so the rest of the page doesn't take on its look. |
+| Type | Manrope only: the self-hosted variable woff2, weights 200–800 | One family with a heavy display weight (800) for the name. Instrument Serif was dropped. |
+| Width and measure | 1104 px content width, text at 64ch or less | Inside the brief's 1040–1120 px. |
+| Layout rhythm | Label column plus content column (4/8) for About, Work and Projects; a full-width dark feature; a bordered engine card; list rows; a badge row with the mascot; a tinted contact band | Varies the sections without repeating a card grid. Hairlines between sections instead of full-screen blocks. |
+| Mascots | Belt dog in Background, security dog next to the CV note and in the CV dialog | Secondary identity. No mascot in the hero. The real portrait is used there. |
+| Motion | A 0.55 s fade-up on section blocks, only when motion is allowed | Respects `prefers-reduced-motion` and the saved `vg-motion` choice. The footer toggle remains. Without JavaScript nothing is hidden. |
+| Theme | Light only | The brief allows dark only if it is "the same quality". Not worth the complexity here. |
 
-`sections/expertise.html` and `sections/skills.html` were replaced by Consulting and Toolkit.
+The contrast ratios are listed next to the tokens in `site.css`. axe-core found no colour-contrast violations.
 
-## Content rules
+## Assets
 
-- **Facts.** All facts come from the existing site, the CV and LinkedIn. No metrics, clients or capabilities were added.
-- **Client confidentiality.**
-  - Sectors are described generically: US healthcare, financial services and payments.
-  - The consulting prototypes are shown as a CSS mock-up with placeholder labels, never as screenshots.
-- **Corrections.** XemiJobs' stack was corrected to Flask, MongoDB and Bootstrap.
-- **Humour budget.** The humour is limited to one line or one image per section:
-  - the security dog;
-  - "Nobody is honestly 87% at Python";
-  - the coffee aside;
-  - "Two championship belts. Zero wrestling experience";
-  - the footer joke.
+- **New**
+  - `imgs/projects/dev-bakery-card*.webp`: Dev Bakery's own public social card (`/static/main/img/brand/og-card.jpg`, "Baker, the Dev Bakery robot"), converted to WebP. It is the project's identity image, not a screenshot, so it shows no workspace and claims no features.
+  - `imgs/badges/{az900,aws-ccp}.webp`: 192 px versions of the existing badge PNGs, alpha kept.
+  - `imgs/cloud-champion-640.webp`: a 640 px version of the belt mascot, alpha kept.
+- **No longer used, but kept** because outside pages may link to them:
+  - `lab/*`, `projs/*`, `lapdog*`, `cloud-champion.png`, `portrait-me.jpeg`, `blue-lilbot-01.png`, `sprout.gif`
+  - the Instrument Serif fonts
+  - Remove them in a separate clean-up if wanted.
+- `lab/aihub.webp` was **not** reused. It shows the old AI Hub Academy landing page, with demo counters, at an address that no longer serves it.
 
-## Design system
+## Link verification (6 December 2026)
 
-- **Colours.** Deep ink (`#0b1320` / `#0f1a2b`) and warm paper (`#f5f0e6`) alternate as "sheets".
-  - The accent orange `#f39a45` is taken from the mascot's hoodie. On paper, text uses `#a84f0b` or `#8f4309` instead.
-  - The secondary blue `#93b2f5` / `#2f55b8` is taken from the mascot's glasses.
-  - Every text and background pair passes WCAG AA.
-- **Type.** Instrument Serif for headings and Manrope for body text. Both are self-hosted as woff2 files in `static/fonts/`.
-- **Sheets.** Each section has rounded top corners and overlaps the previous one by `--sheet-r`.
-- **Icons.** One inline SVG sprite, in `partials/icons.html`.
+| Link | Result | Decision |
+|---|---|---|
+| https://dev-bakery.com/ | 200 | Primary Dev Bakery link |
+| https://aihub.dev-bakery.com/ | 200, but a default "No website is configured at this address" page | **Not linked** |
+| https://aihub.dev-bakery.com/docs/ | 404 | Not linked |
+| https://github.com/Vgarcan/ai_hub-academy_app | 200, public | AI Hub link. The README describes `ai_hub/` as the reusable core, with an Ollama provider. |
+| https://github.com/Vgarcan/aihub-ui | 404 (private or missing) | Not linked |
+| https://github.com/Vgarcan/xemi-ai-installer | 200 | The README confirms Ollama and Open WebUI. |
+| https://mtg.dev-bakery.com/, https://derby.dev-bakery.com/ | 403 from Cloudflare to automated clients | Kept (the same URLs as the live site). **Needs a manual check in a browser.** |
+| XemiJobs Heroku demo | 404 | Linked to the GitHub repository instead |
+| LimonXemo and DreamsReader demos | 200 | The list links to the repositories, as the brief suggests |
+| CodeInstitute-proj01/02/03-v002 repositories | 200 | Linked |
+| LinkedIn | 999 (LinkedIn blocks bots) | Kept |
 
-## Motion
+## Security and privacy
 
-- **Inverse parallax.** Elements with `data-depth` move with the scroll.
-  - A positive depth is a background layer: it lags behind the scroll.
-  - A negative depth is a foreground mascot: it moves ahead of the scroll.
-- **Pointer and tilt.** `data-pointer` adds an offset that follows the mouse pointer. `[data-tilt]` tilts the hero stage.
-- **Avoid the `translate` property on parallax elements.** The JS writes to the CSS `translate` property, so any element that also needs centring must sit inside a wrapper.
-- **Scroll reveal.** Elements marked `data-reveal` get `.is-visible` from an IntersectionObserver.
-- **Reduced motion.**
-  - The site respects `prefers-reduced-motion`.
-  - The "Motion" button in the footer lets visitors override that setting. Their choice is stored in `localStorage` under `vg-motion`.
-  - An inline script in `<head>` applies the choice before first paint.
+These were not changed:
+- the view and the form, CSRF and the Turnstile checks (which fail closed);
+- the email handling and the analytics middleware;
+- the staff-only Dashboard link and the privacy text (reproduced word for word);
+- the no-JavaScript LinkedIn fallback.
 
-## Kept as before
-
-- Turnstile, CSRF and the contact form fields.
-- The analytics middleware and the staff-only Dashboard link.
-- The privacy notice.
-- The CV privacy dialog. The CV is never published; visitors are sent to the contact form instead.
-- Security settings and environment variables were not changed.
-
-## Back-end fix (separate commit)
-
-The contact form used to report success even when the email failed to send. It now:
-- reports success only after `send_mail` succeeds;
-- keeps the visitor's text if sending fails;
-- refuses to send if the Turnstile secret is missing or Cloudflare cannot be reached.
-
-`main/tests.py` covers these cases.
+The CV is still never published. Every "Request my CV" link opens the Barkend Security dialog.
+Without JavaScript it jumps to the contact section. "Contact Victor" fills in the subject
+"CV request" and focuses the form.
 
 ## Verification
 
-Run the tests:
-
-```bash
-cd portfolio
-venv/bin/python manage.py test main analytics --settings=_core.test_settings
-```
-
-Result: 31 tests, all OK.
-
-The following checks were run with headless Chromium:
-- **Broken images.** None.
-- **Horizontal overflow.** None at widths from 320 to 1440 px.
-- **axe-core.** 0 violations on:
+- `manage.py test main analytics blog --settings=_core.test_settings`: **35 tests, OK.**
+  - The old copy test was replaced by tests for:
+    - the structure;
+    - the contact, CV and privacy controls;
+    - no CV and no personal contact details in the page or JSON-LD;
+    - retired slogans and links;
+    - the staff Dashboard link.
+- **Headless Chromium** on the local preview, at 360, 390, 768, 1024 and 1440 px:
+  - no horizontal overflow;
+  - no broken images;
+  - no script errors, apart from Turnstile's "empty sitekey" warning (the preview has no keys).
+- **Behaviour**
+  - The mobile menu opens with focus on the first link, closes with Escape (focus goes back to the toggle) and closes after a link is chosen.
+  - The CV dialog opens from the header, the hero, the contact section and the mobile menu, and closes with Escape (focus goes back).
+  - "Contact Victor" fills in the subject.
+  - The footer Privacy link opens the panel.
+  - The earlier-projects list expands.
+  - With reduced motion, no content is hidden.
+  - Without JavaScript, all content and navigation are visible at 360 px.
+- **axe-core 4.14** (WCAG 2.0, 2.1 and 2.2 A/AA plus best practice): **0 violations** in each of these states:
   - desktop;
   - mobile;
   - the open mobile menu;
-  - the CV dialog.
-- **Behaviour.**
-  - The mobile menu opens, closes with Escape, closes after a link is chosen and returns focus to the toggle.
-  - In the CV dialog, "Contact Victor" fills the subject with "CV request" and focuses the name field.
-  - The motion toggle is saved and restored.
-  - All 68 reveal elements become visible with motion on.
+  - the CV dialog on desktop and on mobile;
+  - the form error state.
+- **Form**
+  - A POST in the preview, which has no Turnstile secret, fails closed: "temporarily unavailable". The visitor's text is kept and the feedback receives focus.
+  - Real Turnstile and real email were **not** tested. That needs production keys.
+- `collectstatic` with `CompressedManifestStaticFilesStorage` succeeds (167 files).
+- **Screenshots** are in `docs/screenshots/`.
 
-`_core/preview_settings.py` runs a local preview with a throwaway SQLite database. Analytics, real email and Turnstile keys are off in that preview.
+## Open items for the owner
 
-## Known limitations / open questions
+1. **AI Hub link.** It goes to the public `ai_hub-academy_app` repository, because `aihub.dev-bakery.com` is not serving a site. Change it back once that domain is live again.
+2. **Jumpstart Archive and The Ridiculous Derby.** Cloudflare blocked the automated checks. Confirm that both sites work and that "real-time multiplayer" describes Derby.
+3. **Dev Bakery image.** It uses the project's public social card. Replace it with a real Command Centre screenshot if you want one that is safe to show.
+4. **Certifications.** No dates or "active" wording are shown. Confirm that the AWS Cloud Practitioner certification is still valid (it expires after 3 years). AZ-900 does not expire.
+5. **Employer name.** "TQA" appears in the Work section and in the JSON-LD `worksFor`, as in the brief and on the current site.
+6. **Social preview image.** `og:image` is still the belt mascot (900×900). A 1200×630 card would show better in link previews.
+7. **Blog.** The blog templates (`templates/base.html`) are untouched and not linked from the homepage.
 
-- **Blog.** The blog still uses the old `templates/base.html` and is hidden from the navigation.
-- **Unused images.** The redesign no longer uses some old images (about 7 MB):
-  - `cloud-champion.png`
-  - `projs/*-pic.png`
-  - `blue-lilbot-01.png`
-  - `lapdog*`
-  - `portrait-me.jpeg`
-  - `sprout.gif`
+## Preview and deploy (owner approval required)
 
-  They are kept for now because outside pages or caches may link to them. Remove them in a separate cleanup if wanted.
-- **Social preview image.** The OG image uses `cloud-champion.webp`. A dedicated 1200×630 social card would look better in link previews.
-- **Deploy steps.** Deploying needs:
-  - `collectstatic`;
-  - a gunicorn restart;
-  - a Cloudflare cache purge, so visitors get the new CSS and JS.
+```bash
+cd portfolio
+/home/ineedto/public_html/portfolio/venv/bin/python manage.py runserver 127.0.0.1:8047 --settings=_core.preview_settings
+```
+
+To deploy after approval:
+1. Merge into `main`.
+2. Run `collectstatic`.
+3. Restart gunicorn.
+4. Purge the Cloudflare cache.
