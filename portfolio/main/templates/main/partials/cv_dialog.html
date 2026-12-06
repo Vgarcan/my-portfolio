@@ -1,0 +1,22 @@
+{% load static %}
+{% comment %}
+  The CV is never published. Every "Request my CV" link opens this dialog (with JavaScript)
+  or jumps to #contact / #cv-request (without it). "Contact Victor" pre-fills the subject
+  with "CV request" and moves focus to the form. Behaviour lives in static/js/site.js.
+{% endcomment %}
+<dialog class="cv-dialog" id="resumePrivacyModal" aria-labelledby="resumePrivacyTitle" aria-describedby="resumePrivacyDescription">
+    <div class="cv-dialog-inner">
+        <button type="button" class="dialog-close" data-close-cv aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+        <img class="cv-dialog-dog" src="{% static 'imgs/privacy-pup-cutout.webp' %}" width="629" height="853" alt="The dog mascot guarding a résumé and raising one paw" loading="lazy" decoding="async">
+        <div class="cv-dialog-copy">
+            <p class="dialog-kicker"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>Barkend Security</p>
+            <h2 id="resumePrivacyTitle">Nice try. Paws off the personal data.</h2>
+            <p id="resumePrivacyDescription">Publishing a CV packed with personal details on the open web isn’t networking. It’s playing fetch — and the bots always fetch first.</p>
+            <p>If you want to talk to Victor, use the contact form. Tell him about the role or project and he’ll share the relevant details with an actual human.</p>
+            <div class="actions">
+                <button type="button" class="btn btn--primary" id="resumeContactButton">Contact Victor <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                <button type="button" class="btn btn--secondary" data-close-cv>Good dog</button>
+            </div>
+        </div>
+    </div>
+</dialog>

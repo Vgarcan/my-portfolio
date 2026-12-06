@@ -3,24 +3,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{% block page_title %}Victor Garcia — Intelligent Automation &amp; AI Consultant{% endblock %}</title>
-    <meta name="description" content="Victor Garcia Cantalapiedra — Intelligent Automation &amp; AI Consultant in Cardiff, UK. Consulting and business analysis backed by hands-on software development and independent AI projects.">
-    <meta name="author" content="Victor Garcia Cantalapiedra">
-    <meta name="theme-color" content="#0b1320">
+    <title>{% block page_title %}Victor García | Business Analyst &amp; Software Developer{% endblock %}</title>
+    <meta name="description" content="Business Analyst in intelligent automation consulting, software developer and creator of Dev Bakery. Explore my experience and personal projects.">
+    <meta name="author" content="Victor García">
+    <meta name="theme-color" content="#f7f5f0">
     <link rel="canonical" href="https://ineedtohirethisguy.com/">
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="ineedtohirethisguy.com">
-    <meta property="og:title" content="Victor Garcia — I understand business. I build technology.">
-    <meta property="og:description" content="Intelligent Automation &amp; AI Consultant. Consulting experience, hands-on engineering and a curiosity for what comes next.">
+    <meta property="og:title" content="Victor García | Business Analyst &amp; Software Developer">
+    <meta property="og:description" content="Business Analyst in intelligent automation consulting, software developer and creator of Dev Bakery. Explore my experience and personal projects.">
     <meta property="og:url" content="https://ineedtohirethisguy.com/">
     <meta property="og:image" content="https://ineedtohirethisguy.com{% static 'imgs/cloud-champion.webp' %}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="{% static 'favicon.ico' %}">
-    <link rel="preload" href="{% static 'fonts/instrument-serif-normal-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'fonts/manrope-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
     <script>
-        /* Runs before first paint: enables reveal styles and restores the visitor's motion choice. */
+        /* Runs before first paint: enables the reveal styles and restores the visitor's motion choice. */
         (function (root) {
             var saved = null;
             try { saved = localStorage.getItem('vg-motion'); } catch (e) {}
@@ -28,16 +27,16 @@
             root.classList.add('js', (saved ? saved === 'on' : !reduce) ? 'motion' : 'no-motion');
         })(document.documentElement);
     </script>
-    <script src="{% static 'js/portfolio.js' %}" defer></script>
+    <script src="{% static 'js/site.js' %}" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "Victor Garcia Cantalapiedra",
-        "jobTitle": "Intelligent Automation & AI Consultant",
+        "name": "Victor García Cantalapiedra",
+        "jobTitle": "Business Analyst",
         "worksFor": {"@type": "Organization", "name": "TQA"},
         "address": {"@type": "PostalAddress", "addressLocality": "Cardiff", "addressCountry": "GB"},
-        "knowsLanguage": ["es", "en"],
+        "knowsLanguage": ["en", "es"],
         "url": "https://ineedtohirethisguy.com/",
         "sameAs": ["https://www.linkedin.com/in/vgc89/", "https://github.com/Vgarcan", "https://dev-bakery.com/"]
     }
@@ -47,32 +46,28 @@
 <body>
 {% include 'main/partials/icons.html' %}
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 
 <header class="site-header" data-header>
-    <nav class="nav wrap" aria-label="Main">
-        <a class="brand" href="#top" aria-label="Victor Garcia — back to top">
-            <img class="brand-mark" src="{% static 'favicon.ico' %}" width="42" height="42" alt="">
-            <span class="brand-text">Victor Garcia<small>Automation &amp; AI Consultant</small></span>
-        </a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" hidden>
+    <div class="wrap header-inner">
+        <a class="brand" href="#top">Victor García</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
             <span class="nav-toggle-label">Menu</span>
             <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
-        <div class="nav-menu" id="nav-menu">
+        <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul class="nav-links" role="list">
-                <li><a href="#about"><span class="nav-num" aria-hidden="true">01</span>About</a></li>
-                <li><a href="#consulting"><span class="nav-num" aria-hidden="true">02</span>Consulting</a></li>
-                <li><a href="#work"><span class="nav-num" aria-hidden="true">03</span>Work</a></li>
-                <li><a href="#lab"><span class="nav-num" aria-hidden="true">04</span>Lab</a></li>
-                <li><a href="#journey"><span class="nav-num" aria-hidden="true">05</span>Journey</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#background">Background</a></li>
+                <li><a href="#contact">Contact</a></li>
                 {% if request.user.is_authenticated and request.user.is_staff %}
                 <li><a href="{% url 'analytics:dashboard' %}" class="nav-staff">Dashboard</a></li>
                 {% endif %}
             </ul>
-            <a class="btn btn--primary btn--sm nav-cta" href="#contact">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-        </div>
-    </nav>
+            <a class="btn btn--primary btn--sm nav-cv" href="#contact" data-open-cv>Request my CV</a>
+        </nav>
+    </div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -80,22 +75,19 @@
 </main>
 
 <footer class="site-footer">
-    <div class="wrap footer-top">
-        <p class="footer-statement">Still reading? <a href="#contact"><em>Let’s talk.</em></a></p>
-        <nav class="footer-links" aria-label="Elsewhere">
-            <a href="https://www.linkedin.com/in/vgc89/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>LinkedIn</a>
-            <a href="https://github.com/Vgarcan" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-            <a href="https://dev-bakery.com/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-flask"></use></svg>Dev Bakery</a>
+    <div class="wrap footer-inner">
+        <p class="footer-name">Victor García · Cardiff, UK</p>
+        <nav aria-label="Elsewhere">
+            <ul class="footer-links" role="list">
+                <li><a href="https://www.linkedin.com/in/vgc89/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/Vgarcan" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://dev-bakery.com/" target="_blank" rel="noopener noreferrer">Dev Bakery</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+            </ul>
         </nav>
-    </div>
-    <div class="wrap footer-bottom">
-        <p>© {% now 'Y' %} Victor Garcia Cantalapiedra · <span class="footer-domain">ineedtohirethisguy.com</span> — the domain started as a joke. The work didn’t.</p>
-        <p class="footer-joke"><span aria-hidden="true">&gt;_</span> Designed, coded and fuelled by coffee. If you find a bug, it’s testing your attention to detail.</p>
-        <div class="footer-controls">
-            <a href="#privacy">Privacy &amp; your data</a>
-            <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>
-                <svg class="icon" aria-hidden="true"><use href="#i-motion"></use></svg>Motion: <span data-motion-label>on</span>
-            </button>
+        <div class="footer-meta">
+            <p>© {% now 'Y' %} Victor García</p>
+            <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true" hidden>Motion: <span data-motion-label>on</span></button>
         </div>
     </div>
 </footer>

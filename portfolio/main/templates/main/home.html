@@ -1,14 +1,11 @@
 {% extends 'portfolio.html' %}
-{% load static %}
 {% block extra_head %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endblock %}
 {% block content %}
 {% include 'main/sections/hero.html' %}
 {% include 'main/sections/about.html' %}
-{% include 'main/sections/consulting.html' %}
 {% include 'main/sections/work.html' %}
-{% include 'main/sections/lab.html' %}
-{% include 'main/sections/toolkit.html' %}
-{% include 'main/sections/journey.html' %}
-{% include 'main/sections/credentials.html' %}
+{% include 'main/sections/projects.html' %}
+{% include 'main/sections/background.html' %}
 {% include 'main/sections/contact.html' %}
 {% endblock %}
+{% block extra_body %}{% include 'main/partials/cv_dialog.html' %}{% endblock %}

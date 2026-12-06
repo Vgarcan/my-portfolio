@@ -1,95 +1,21 @@
 {% load static %}
-<section class="hero" id="top" aria-labelledby="hero-title" data-pointer-host>
-    <div class="hero-backdrop" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-glow" data-depth="0.08"></div>
-    </div>
-
-    <div class="wrap hero-layout">
+<section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
         <div class="hero-copy">
-            <p class="hero-kicker" data-reveal>
-                <!-- <span class="status-dot" aria-hidden="true"></span> -->
-                Intelligent Automation &amp; AI Consultant<span class="hero-kicker-loc"><span class="hero-kicker-sep" aria-hidden="true">·</span><span class="sr-only">, </span>Cardiff, UK</span>
-            </p>
-            <h1 id="hero-title" class="hero-title" data-reveal style="--delay:.08s">
-                <span class="line">I understand <em>business.</em></span>
-                <span class="line">I build <em class="em-blue">technology.</em></span>
-                <span class="line line-small">And I keep exploring what’s next.</span>
-            </h1>
-            <p class="hero-lede" data-reveal style="--delay:.16s">
-                Consultant in intelligent automation at <strong>TQA</strong>. I sit down with the people who run a process,
-                find out how it really works — exceptions included — and turn it into requirements,
-                automation opportunities and practical software.
-            </p>
-            <div class="hero-actions" data-reveal style="--delay:.24s">
-                <a class="btn btn--primary" href="#work">See the work <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-                <a class="btn btn--ghost" href="#about">Get to know me</a>
+            <h1 id="hero-title" class="hero-name">Victor García</h1>
+            <p class="hero-role">Business Analyst &amp; Software Developer</p>
+            <div class="hero-intro">
+                <p>I work in intelligent automation consulting, helping teams understand business processes and assess opportunities for automation.</p>
+                <p>Outside work, I build software and experiment with AI. I’m particularly interested in agents, how they work together, and how we can use them in real applications.</p>
             </div>
-            <ul class="hero-disciplines" role="list" data-reveal style="--delay:.32s">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Consulting &amp; business analysis</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>Software development</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-bot"></use></svg>Agentic AI</li>
-            </ul>
-        </div>
-
-        <div class="stage" aria-hidden="true">
-            <div class="stage-tilt" data-tilt>
-                <div class="stage-sun" data-depth="0.12" data-pointer="0.5"></div>
-                <div class="stage-ring" data-depth="0.06"></div>
-
-                <figure class="stage-map" data-depth="-0.05" data-pointer="0.9">
-                    <figcaption><span>Process map</span><span>draft 3</span></figcaption>
-                    <svg viewBox="0 0 300 150" class="flow" role="presentation">
-                        <rect x="6" y="56" width="62" height="34" rx="8"/>
-                        <text x="37" y="77">Trigger</text>
-                        <path d="M68 73h22" class="flow-line"/>
-                        <rect x="90" y="56" width="66" height="34" rx="8"/>
-                        <text x="123" y="77">Validate</text>
-                        <path d="M156 73h18" class="flow-line"/>
-                        <path d="M196 51l22 22-22 22-22-22z" class="flow-decision"/>
-                        <text x="196" y="77" class="flow-q">?</text>
-                        <path d="M218 73h16" class="flow-line"/>
-                        <rect x="234" y="56" width="60" height="34" rx="8"/>
-                        <text x="264" y="77">Hand-off</text>
-                        <path d="M196 95v26h-74" class="flow-line flow-exception"/>
-                        <rect x="58" y="108" width="64" height="28" rx="7" class="flow-exception-box"/>
-                        <text x="90" y="126" class="flow-exception-text">Exception</text>
-                    </svg>
-                    <p class="stage-note">Note to self: always ask about the exceptions.</p>
-                </figure>
-
-                <figure class="stage-app" data-depth="0.05" data-pointer="0.4">
-                    <div class="frame-bar"><i></i><i></i><i></i><span>aihub.dev-bakery.com</span></div>
-                    <img src="{% static 'imgs/lab/aihub.webp' %}" width="1200" height="750" alt="" fetchpriority="high" decoding="async">
-                </figure>
-
-                <div class="stage-chip stage-chip--build" data-depth="0.1" data-pointer="1.2">
-                    <span class="status-dot"></span> Currently building <strong>AI Hub</strong>
-                </div>
-                <div class="stage-chip stage-chip--certs" data-depth="-0.1" data-pointer="1.4">
-                    <svg class="icon"><use href="#i-cloud"></use></svg> AZ-900 <span class="chip-sep">·</span> AWS Cloud Practitioner
-                </div>
-
-                <img class="stage-dog" src="{% static 'imgs/lapdog-alpha.webp' %}" width="502" height="429" alt="" data-depth="-0.16" data-pointer="1.8" decoding="async">
+            <p class="hero-meta"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Cardiff, UK · English &amp; Spanish</p>
+            <div class="actions">
+                <a class="btn btn--primary" href="#projects">Explore my projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+                <a class="btn btn--secondary" href="#contact" data-open-cv>Request my CV</a>
             </div>
         </div>
-    </div>
-
-    <div class="wrap hero-foot">
-        <a class="scroll-cue" href="#about"><span class="scroll-line" aria-hidden="true"></span>There’s more to the story</a>
-        <span>English &amp; Spanish</span>
+        <figure class="hero-portrait">
+            <img src="{% static 'imgs/portrait-me.webp' %}" width="480" height="480" alt="Portrait of Victor García" fetchpriority="high" decoding="async">
+        </figure>
     </div>
 </section>
-
-<div class="ticker" aria-label="Areas of work">
-    <div class="ticker-track">
-        <ul role="list">
-            <li>Process discovery</li><li>Automation assessment</li><li>Requirements &amp; PDDs</li><li>Stakeholder engagement</li>
-            <li>Python &amp; Django</li><li>LLM applications</li><li>Agentic AI</li><li>Local models</li><li>Coffee-driven development</li>
-        </ul>
-        <ul role="list" aria-hidden="true">
-            <li>Process discovery</li><li>Automation assessment</li><li>Requirements &amp; PDDs</li><li>Stakeholder engagement</li>
-            <li>Python &amp; Django</li><li>LLM applications</li><li>Agentic AI</li><li>Local models</li><li>Coffee-driven development</li>
-        </ul>
-    </div>
-</div>
