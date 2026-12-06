@@ -64,7 +64,7 @@
     /* Mobile navigation ---------------------------------------------------- */
     const toggle = header?.querySelector('.nav-toggle');
     const menu = document.getElementById('site-nav');
-    const compact = matchMedia('(max-width: 860px)');
+    const compact = matchMedia('(max-width: 939px)'); /* keep in step with site.css section 16 */
     const setMenu = (open, { focusFirst = true } = {}) => {
         header.classList.toggle('nav-open', open);
         document.body.classList.toggle('nav-locked', open);

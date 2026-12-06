@@ -1,22 +1,77 @@
+{% comment %}
+  Two complementary panels: the day job (light, process-map illustration) and after hours
+  (dark, agent-graph illustration). Both illustrations are generic line art, not client material.
+{% endcomment %}
 <section class="section section--work" id="work" aria-labelledby="work-title">
-    <div class="wrap split" data-reveal>
-        <h2 id="work-title" class="section-title">My work</h2>
-        <article class="role" aria-labelledby="role-title">
-            <header class="role-head">
-                <h3 id="role-title" class="role-title">Business Analyst <span class="role-sep" aria-hidden="true">|</span><span class="sr-only">,</span> Intelligent Automation Consulting</h3>
-                <p class="role-meta">TQA · February 2025 – present</p>
-            </header>
-            <div class="prose">
-                <p>My work focuses on the early stages of automation projects. I work with subject matter experts to understand existing processes, document business rules and exceptions, assess feasibility and prepare information for technical delivery teams.</p>
-                <p>I have supported engagements in healthcare and financial services, working across business and technical stakeholders.</p>
-            </div>
-            <ul class="activities" role="list" aria-label="Key activities">
-                <li>Process discovery and mapping</li>
-                <li>Automation assessments and feasibility</li>
-                <li>Requirements and process definition documents (PDDs)</li>
-                <li>Stakeholder workshops and technical hand-off</li>
-            </ul>
-            <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Client information and internal project material are kept confidential.</p>
-        </article>
+    <div class="wrap">
+        <header class="section-head" data-reveal>
+            <p class="kicker">Two sides of the same curiosity</p>
+            <h2 id="work-title" class="section-title">What I do</h2>
+        </header>
+
+        <div class="work-grid">
+            <article class="panel panel--day" aria-labelledby="day-title" data-reveal>
+                <p class="panel-label"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg>My day job</p>
+                <h3 id="day-title" class="panel-title">Business analysis and intelligent automation consulting.</h3>
+                <p>My work involves understanding business processes, working with stakeholders, identifying automation opportunities and translating operational requirements into documentation that technical teams can work with.</p>
+                <p class="panel-meta">Business Analyst · TQA · since February 2025</p>
+
+                <figure class="process-map" aria-hidden="true">
+                    <svg viewBox="0 40 320 100" role="presentation">
+                        <rect x="6" y="52" width="64" height="34" rx="9" class="pm-box"/>
+                        <text x="38" y="73">Trigger</text>
+                        <path d="M70 69h22" class="pm-line"/>
+                        <rect x="92" y="52" width="70" height="34" rx="9" class="pm-box"/>
+                        <text x="127" y="73">Validate</text>
+                        <path d="M162 69h18" class="pm-line"/>
+                        <path d="M202 47l22 22-22 22-22-22z" class="pm-decision"/>
+                        <text x="202" y="74" class="pm-q">?</text>
+                        <path d="M224 69h20" class="pm-line"/>
+                        <rect x="244" y="52" width="70" height="34" rx="9" class="pm-box pm-box--end"/>
+                        <text x="279" y="73">Hand-off</text>
+                        <path d="M202 91v28h-78" class="pm-line pm-line--exception"/>
+                        <rect x="56" y="104" width="68" height="30" rx="8" class="pm-exception"/>
+                        <text x="90" y="123" class="pm-exception-text">Exception</text>
+                    </svg>
+                    <figcaption>Note to self: always ask about the exceptions.</figcaption>
+                </figure>
+
+                <ul class="chip-list" role="list" aria-label="Day-to-day work">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Process discovery</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>Stakeholder workshops</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-cycle"></use></svg>Automation assessments</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>Requirements &amp; PDDs</li>
+                </ul>
+                <p class="panel-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Client information stays confidential.</p>
+            </article>
+
+            <div class="work-bridge" aria-hidden="true"><span>same curiosity,<br>different hours</span></div>
+
+            <article class="panel panel--night" aria-labelledby="night-title" data-reveal>
+                <p class="panel-label"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>After hours</p>
+                <h3 id="night-title" class="panel-title">Building, learning and experimenting.</h3>
+                <p>I develop software, explore AI agents, work with local language models and experiment with the infrastructure and architecture behind modern applications.</p>
+
+                <figure class="agent-graph" aria-hidden="true">
+                    <svg viewBox="0 0 300 150" role="presentation">
+                        <path d="M150 75L58 32M150 75L58 118M150 75L242 32M150 75L242 118" class="ag-line"/>
+                        <circle cx="150" cy="75" r="26" class="ag-core"/>
+                        <text x="150" y="79" class="ag-core-text">agent</text>
+                        <g class="ag-node"><rect x="14" y="16" width="88" height="32" rx="16"/><text x="58" y="36">tools</text></g>
+                        <g class="ag-node"><rect x="14" y="102" width="88" height="32" rx="16"/><text x="58" y="122">knowledge</text></g>
+                        <g class="ag-node"><rect x="198" y="16" width="88" height="32" rx="16"/><text x="242" y="36">local LLM</text></g>
+                        <g class="ag-node"><rect x="198" y="102" width="88" height="32" rx="16"/><text x="242" y="122">workflow</text></g>
+                    </svg>
+                </figure>
+
+                <ul class="logo-row" role="list" aria-label="Things I use after hours">
+                    <li><svg class="tech-logo" aria-hidden="true"><use href="#t-python"></use></svg>Python</li>
+                    <li><svg class="tech-logo" aria-hidden="true"><use href="#t-django"></use></svg>Django</li>
+                    <li><svg class="tech-logo" aria-hidden="true"><use href="#t-ollama"></use></svg>Ollama</li>
+                    <li><svg class="tech-logo" aria-hidden="true"><use href="#t-linux"></use></svg>Linux</li>
+                    <li><svg class="tech-logo" aria-hidden="true"><use href="#t-raspberrypi"></use></svg>Raspberry Pi</li>
+                </ul>
+            </article>
+        </div>
     </div>
 </section>
