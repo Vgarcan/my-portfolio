@@ -3,3 +3,4 @@ __pycache__
 .env
 desktop.ini
 portfolio/db.sqlite3
+portfolio/db.sqlite3-*
