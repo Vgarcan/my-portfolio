@@ -3,20 +3,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{% block page_title %}Victor García | Business Analyst &amp; Software Developer{% endblock %}</title>
-    <meta name="description" content="Business Analyst in intelligent automation consulting, software developer and creator of Dev Bakery. Explore my experience and personal projects.">
+    <title>{% block page_title %}Victor García | Business Analyst &amp; Developer{% endblock %}</title>
+    <meta name="description" content="Business Analyst in intelligent automation consulting and developer who builds software and experiments with AI after hours. Projects include Dev Bakery and AI Hub Core.">
     <meta name="author" content="Victor García">
-    <meta name="theme-color" content="#f7f5f0">
+    <meta name="theme-color" content="#192a3d">
     <link rel="canonical" href="https://ineedtohirethisguy.com/">
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="ineedtohirethisguy.com">
-    <meta property="og:title" content="Victor García | Business Analyst &amp; Software Developer">
-    <meta property="og:description" content="Business Analyst in intelligent automation consulting, software developer and creator of Dev Bakery. Explore my experience and personal projects.">
+    <meta property="og:title" content="Hi, I’m Victor — Business Analyst &amp; Developer">
+    <meta property="og:description" content="Business Analyst in intelligent automation consulting and developer who builds software and experiments with AI after hours.">
     <meta property="og:url" content="https://ineedtohirethisguy.com/">
     <meta property="og:image" content="https://ineedtohirethisguy.com{% static 'imgs/cloud-champion.webp' %}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="{% static 'favicon.ico' %}">
     <link rel="preload" href="{% static 'fonts/manrope-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{% static 'fonts/instrument-serif-italic-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
     <script>
         /* Runs before first paint: enables the reveal styles and restores the visitor's motion choice. */
@@ -45,27 +46,28 @@
 </head>
 <body>
 {% include 'main/partials/icons.html' %}
+{% include 'main/partials/tech_icons.html' %}
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header" data-header>
     <div class="wrap header-inner">
-        <a class="brand" href="#top">Victor García</a>
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">VG</span><span>Victor García</span></a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
             <span class="nav-toggle-label">Menu</span>
             <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul class="nav-links" role="list">
-                <li><a href="#about">About</a></li>
-                <li><a href="#work">Work</a></li>
+                <li><a href="#work">What I do</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#background">Background</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#credentials">Credentials</a></li>
                 <li><a href="#contact">Contact</a></li>
                 {% if request.user.is_authenticated and request.user.is_staff %}
                 <li><a href="{% url 'analytics:dashboard' %}" class="nav-staff">Dashboard</a></li>
                 {% endif %}
             </ul>
-            <a class="btn btn--primary btn--sm nav-cv" href="#contact" data-open-cv>Request my CV</a>
+            <a class="btn btn--primary btn--sm nav-cv" href="#contact" data-open-cv><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>Get my CV</a>
         </nav>
     </div>
 </header>
@@ -76,7 +78,7 @@
 
 <footer class="site-footer">
     <div class="wrap footer-inner">
-        <p class="footer-name">Victor García · Cardiff, UK</p>
+        <p class="footer-name"><span class="brand-mark" aria-hidden="true">VG</span>Victor García · Cardiff, UK</p>
         <nav aria-label="Elsewhere">
             <ul class="footer-links" role="list">
                 <li><a href="https://www.linkedin.com/in/vgc89/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>

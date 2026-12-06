@@ -14,16 +14,30 @@ class WebsiteTests(CompatibleTestCase):
 
     def test_home_has_required_structure(self):
         response = self.client.get(reverse('main:home'))
-        self.assertContains(response, '<title>Victor García | Business Analyst &amp; Software Developer</title>', html=False)
-        self.assertContains(response, '<h1 id="hero-title" class="hero-name">Victor García</h1>', html=False)
-        self.assertContains(response, 'Business Analyst &amp; Software Developer')
-        for section in ('about', 'work', 'projects', 'background', 'contact'):
+        self.assertContains(response, '<title>Victor García | Business Analyst &amp; Developer</title>', html=False)
+        self.assertContains(response, '<h1 id="hero-title" class="hero-title">Hi, I’m', html=False)
+        self.assertContains(response, 'Business Analyst. Developer. <em>Naturally curious.</em>', html=False)
+        for section in ('work', 'projects', 'journey', 'credentials', 'contact'):
             self.assertContains(response, f'<a href="#{section}">', html=False)
             self.assertContains(response, f'id="{section}"', html=False)
-        self.assertContains(response, 'Business Analyst <span class="role-sep"', html=False)
-        self.assertContains(response, 'TQA · February 2025 – present')
+        self.assertContains(response, 'TQA · since February 2025')
         self.assertContains(response, 'href="https://dev-bakery.com/"', html=False)
+        self.assertContains(response, 'href="https://github.com/Vgarcan/ai_hub-academy_app"', html=False)
         self.assertContains(response, 'AI Hub Core')
+        self.assertContains(response, 'In active development', count=2)
+
+    def test_brief_content_rules(self):
+        import re
+        body = self.client.get(reverse('main:home')).content.decode()
+        visible = re.sub(r'<(script|style)[^>]*>.*?</\1>|<[^>]+>', ' ', body, flags=re.S).lower()
+        banned = (
+            'delivering excellence', 'transforming businesses', 'cutting-edge', 'revolutionising',
+            'unlocking innovation', 'world-class', 'technical excellence', 'extraordinary products',
+        )
+        for phrase in banned:
+            self.assertFalse(phrase in visible, f'{phrase!r} is on the page')
+        # No skill percentages in the visible copy; the "87% at Python" joke is the only one allowed.
+        self.assertEqual(re.findall(r'\d+\s?%', visible), ['87%'])
 
     def test_contact_cv_and_privacy_controls_are_present(self):
         response = self.client.get(reverse('main:home'))

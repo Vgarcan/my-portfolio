@@ -1,21 +1,39 @@
 {% load static %}
 <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-texture" aria-hidden="true"></div>
     <div class="wrap hero-grid">
         <div class="hero-copy">
-            <h1 id="hero-title" class="hero-name">Victor García</h1>
-            <p class="hero-role">Business Analyst &amp; Software Developer</p>
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Cardiff, UK · English &amp; Spanish</p>
+            <h1 id="hero-title" class="hero-title">Hi, I’m <span class="hero-name">Victor<svg class="hero-swash" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 17C48 7 120 4 215 12"/></svg></span>.</h1>
+            <p class="hero-tagline">Business Analyst. Developer. <em>Naturally curious.</em></p>
             <div class="hero-intro">
-                <p>I work in intelligent automation consulting, helping teams understand business processes and assess opportunities for automation.</p>
-                <p>Outside work, I build software and experiment with AI. I’m particularly interested in agents, how they work together, and how we can use them in real applications.</p>
+                <p>I work in intelligent automation consulting, helping teams understand business processes and assess where technology can make a difference.</p>
+                <p>Outside work, I build software, experiment with AI and explore new technologies — mostly because I enjoy figuring out how things work.</p>
             </div>
-            <p class="hero-meta"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Cardiff, UK · English &amp; Spanish</p>
             <div class="actions">
                 <a class="btn btn--primary" href="#projects">Explore my projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-                <a class="btn btn--secondary" href="#contact" data-open-cv>Request my CV</a>
+                <a class="btn btn--secondary" href="#journey">View my experience</a>
+                <a class="btn btn--ghost" href="#contact" data-open-cv><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>Get my CV</a>
             </div>
         </div>
-        <figure class="hero-portrait">
-            <img src="{% static 'imgs/portrait-me.webp' %}" width="480" height="480" alt="Portrait of Victor García" fetchpriority="high" decoding="async">
-        </figure>
+
+        <div class="hero-stage">
+            <div class="stage-panel" aria-hidden="true"></div>
+            <div class="stage-sun" aria-hidden="true"></div>
+            <div class="stage-orbit" aria-hidden="true">
+                <span class="orbit-badge orbit-badge--1"><svg class="tech-logo"><use href="#t-python"></use></svg></span>
+                <span class="orbit-badge orbit-badge--2"><svg class="tech-logo"><use href="#t-django"></use></svg></span>
+                <span class="orbit-badge orbit-badge--3"><svg class="tech-logo"><use href="#t-ollama"></use></svg></span>
+            </div>
+            <figure class="stage-photo">
+                <img src="{% static 'imgs/portrait-me.webp' %}" width="480" height="480" alt="Victor García" fetchpriority="high" decoding="async">
+                <figcaption>the human</figcaption>
+            </figure>
+            <figure class="stage-dog">
+                <img src="{% static 'imgs/lapdog-alpha.webp' %}" width="502" height="429" alt="The bulldog mascot, in blue glasses and an orange hoodie, working on a laptop" decoding="async">
+                <figcaption>the mascot</figcaption>
+            </figure>
+            <a class="stage-chip" href="#projects"><span class="pulse" aria-hidden="true"></span>Now building <strong>Dev Bakery</strong></a>
+        </div>
     </div>
 </section>
