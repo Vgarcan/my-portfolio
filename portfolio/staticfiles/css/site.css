@@ -268,18 +268,13 @@ h1, h2, h3 { text-wrap: balance; }
     box-shadow: var(--shadow); transform: rotate(-6deg); transition: transform .3s var(--ease);
 }
 .stage-photo img { border-radius: 3px; aspect-ratio: 1; object-fit: cover; }
-.stage-photo figcaption, .stage-dog figcaption {
+.stage-photo figcaption {
     font-family: var(--serif); font-style: italic; font-size: clamp(1rem, .85rem + .5vw, 1.2rem); line-height: 1; color: var(--navy);
 }
 .stage-photo figcaption { text-align: center; padding: 7px 0 9px; }
 .hero-stage:hover .stage-photo { transform: rotate(-3deg) translateY(-3px); }
 .stage-dog { position: absolute; right: 0; bottom: 0; width: 80%; z-index: 2; }
 .stage-dog img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .35)); }
-.stage-dog figcaption {
-    position: absolute; right: 6%; top: 4%; padding: 5px 12px 6px;
-    background: var(--amber); border-radius: 6px; transform: rotate(5deg);
-    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5);
-}
 .stage-chip {
     position: absolute; left: 4%; bottom: 7%; z-index: 4;
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
